@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            transition: background 0.7s ease;
+            padding: 20px;
+        }
+
+        .container {
+            width: 400px;
+            max-width: 100%;
+            padding: 35px;
+            background: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 32px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 18px;
+            border: none;
+            outline: none;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            box-shadow: 0 0 0 3px #00b894;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .create-btn {
+            background: #00b894;
+        }
+
+        .create-btn:hover {
+            background: #019875;
+            transform: scale(1.03);
+        }
+
+        .background-btn {
+            margin-top: 13px;
+            background: #0984e3;
+        }
+
+        .background-btn:hover {
+            background: #0768b3;
+            transform: scale(1.03);
+        }
+
+        .home-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .home-link:hover {
+            color: #00b894;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Create</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="name"
+                placeholder="O'quvchi ismi"
+                required
+            >
+
+            <input
+                type="number"
+                name="age"
+                placeholder="Yoshi"
+                required
+            >
+
+            <input
+                type="number"
+                name="course"
+                placeholder="Kursi"
+                required
+            >
+
+            <button type="submit" class="create-btn">
+                + Create
+            </button>
+        </form>
+
+        <button class="background-btn" onclick="changeBackground()">
+            🔄 Orqa fonni almashtirish
+        </button>
+
+        <a href="{% url 'home' %}" class="home-link">
+            ← Home sahifaga qaytish
+        </a>
+
+    </div>
+
+    <script>
+
+        const backgrounds = [
+            "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+            "https://images.unsplash.com/photo-1470770841072-f978cf4d019e",
+            "https://images.unsplash.com/photo-1501785888041-af3ef285b470",
+            "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b",
+            "https://images.unsplash.com/photo-1441974231531-c6227db76b6e",
+            "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8",
+            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+            "https://images.unsplash.com/photo-1518837695005-2083093ee35b",
+            "https://images.unsplash.com/photo-1433086966358-54859d0ed716",
+            "https://images.unsplash.com/photo-1511497584788-876760111969"
+        ];
+
+        let current = -1;
+
+        function changeBackground() {
+
+            let next;
+
+            do {
+                next = Math.floor(Math.random() * backgrounds.length);
+            } while (next === current);
+
+            current = next;
+
+            document.body.style.backgroundImage =
+                `url("${backgrounds[current]}?auto=format&fit=crop&w=1920&q=85")`;
+        }
+
+        // Sahifa ochilganda tasodifiy rasm
+        changeBackground();
+
+    </script>
+
+</body>
+</html>
